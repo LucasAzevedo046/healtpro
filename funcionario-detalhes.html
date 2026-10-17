@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Perfil do funcionário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+       <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="pacientes.html" class="menu__link">Pacientes</a>
+        <a href="funcionarios.html" class="menu__link menu__link--active" aria-current="page">Funcionários</a>
+        <a href="exames.html" class="menu__link">Exames</a>
+        <a href="configuracoes.html" class="menu__link">Configurações</a>
+      </nav>
+
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container" id="pagina-detalhes">
+
+    <section style="padding-top: 1.5rem;">
+      <a href="administrador.html" class="back-link">← Voltar para Funcionários</a>
+    </section>
+
+    <!-- Preenchido pelo JavaScript: perfil, indicadores, histórico -->
+    <!-- ou a mensagem de "funcionário não encontrado", se o id da URL for inválido -->
+    <div id="conteudo-detalhes"></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- Janela: confirmar desativação/ativação -->
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Alterar status</h2>
+    <p id="dialog-confirmar-texto"></p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-status">Confirmar</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Reaproveita os mesmos dados do painel administrativo: um só lugar com a "verdade" sobre os funcionários -->
+  <script src="admin-mock-data.js"></script>
+  <script src="funcionario-detalhes-script.js"></script>
+</body>
+</html>

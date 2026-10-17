@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Administração</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link menu__link--active">Dashboard</a>
+        <a href="pacientes.html" class="menu__link">Pacientes</a>
+        <a href="funcionario-detalhes.html" class="menu__link">Funcionários</a>
+        <a href="exames.html" class="menu__link">Exames</a>
+        <a href="configuracoes.html" class="menu__link">Configurações</a>
+      </nav>
+
+      <!-- Área de perfil do administrador -->
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container" id="painel-admin">
+
+    <!-- ========== BOAS-VINDAS ========== -->
+    <section class="welcome">
+      <p class="welcome__tag">Painel administrativo</p>
+      <h1>Visão geral do sistema</h1>
+      <p class="muted">Acompanhe os indicadores e a gestão da clínica.</p>
+    </section>
+
+    <!-- ========== 4 INDICADORES GERAIS ========== -->
+    <section class="kpis section" aria-label="Indicadores gerais">
+      <div class="card">
+        <p class="kpi__value" id="kpi-pacientes">–</p>
+        <p class="kpi__label">Pacientes</p>
+      </div>
+      <div class="card">
+        <p class="kpi__value" id="kpi-funcionarios">–</p>
+        <p class="kpi__label">Funcionários</p>
+      </div>
+      <div class="card">
+        <p class="kpi__value" id="kpi-exames">–</p>
+        <p class="kpi__label">Exames realizados</p>
+      </div>
+      <div class="card">
+        <p class="kpi__value" id="kpi-agendamentos">–</p>
+        <p class="kpi__label">Agendamentos</p>
+      </div>
+    </section>
+
+    <!-- ========== GERENCIAMENTO DE FUNCIONÁRIOS ========== -->
+    <section class="section" aria-labelledby="func-title">
+      <div class="section__head">
+        <h2 id="func-title" class="section-title">Gerenciamento de funcionários</h2>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-novo-funcionario">+ Novo funcionário</button>
+      </div>
+
+      <!-- Filtro por status -->
+      <div class="tabs" role="tablist" aria-label="Filtrar funcionários por status" id="filtro-funcionarios">
+        <button type="button" class="tab" role="tab" data-filtro="TODOS" aria-pressed="true">Todos</button>
+        <button type="button" class="tab" role="tab" data-filtro="ATIVO" aria-pressed="false">Ativos</button>
+        <button type="button" class="tab" role="tab" data-filtro="INATIVO" aria-pressed="false">Inativos</button>
+      </div>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Cargo</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="funcionarios-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="funcionarios-vazio" hidden>Nenhum funcionário encontrado para este filtro.</p>
+      </div>
+    </section>
+
+    <!-- ========== GERENCIAMENTO DE PACIENTES ========== -->
+    <section class="section" aria-labelledby="pac-title">
+      <h2 id="pac-title" class="section-title">Gerenciamento de pacientes</h2>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="pacientes-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GERENCIAMENTO DE EXAMES ========== -->
+    <section class="section" aria-labelledby="exames-title">
+      <div class="section__head">
+        <h2 id="exames-title" class="section-title">Gerenciamento de exames</h2>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-novo-exame">+ Novo exame</button>
+      </div>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="exames-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ATIVIDADES RECENTES ========== -->
+    <section class="section" aria-labelledby="ativ-title">
+      <h2 id="ativ-title" class="section-title">Atividades recentes</h2>
+
+      <div class="card">
+        <ul class="activity-list" id="lista-atividades"></ul>
+      </div>
+    </section>
+
+    <!-- ========== ATIVIDADES DO SISTEMA (preparação visual da auditoria) ========== -->
+    <section class="section" aria-labelledby="audit-title">
+      <h2 id="audit-title" class="section-title">Atividades do sistema</h2>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Usuário</th>
+                <th>Ação</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody id="auditoria-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONFIGURAÇÕES ========== -->
+    <section class="section" aria-labelledby="config-title">
+      <h2 id="config-title" class="section-title">Configurações</h2>
+
+      <div class="settings">
+        <div class="card">
+          <h3>Dados da clínica</h3>
+          <p class="muted">Nome, endereço e contato exibidos para os pacientes.</p>
+        </div>
+        <div class="card">
+          <h3>Configurações gerais</h3>
+          <p class="muted">Horário de funcionamento e regras de agendamento.</p>
+        </div>
+        <div class="card">
+          <h3>Preferências do sistema</h3>
+          <p class="muted">Notificações e lembretes automáticos.</p>
+        </div>
+        <div class="card">
+          <h3>Informações do sistema</h3>
+          <p class="muted">Versão do HealtPro e dados técnicos.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- ========== JANELA: NOVO FUNCIONÁRIO ========== -->
+  <dialog class="dialog" id="dialog-funcionario" aria-labelledby="dialog-func-title">
+    <h2 id="dialog-func-title">Novo funcionário</h2>
+
+    <form class="form" id="form-funcionario">
+      <div class="field field--full">
+        <label for="f-nome">Nome completo</label>
+        <input type="text" id="f-nome" required>
+      </div>
+      <div class="field">
+        <label for="f-cpf">CPF</label>
+        <input type="text" id="f-cpf" placeholder="000.000.000-00" required>
+      </div>
+      <div class="field">
+        <label for="f-email">E-mail</label>
+        <input type="email" id="f-email" required>
+      </div>
+      <div class="field">
+        <label for="f-telefone">Telefone</label>
+        <input type="tel" id="f-telefone" placeholder="(00) 00000-0000" required>
+      </div>
+      <div class="field">
+        <label for="f-cargo">Cargo</label>
+        <input type="text" id="f-cargo" required>
+      </div>
+      <div class="field field--full">
+        <label for="f-admissao">Data de admissão</label>
+        <input type="date" id="f-admissao" required>
+      </div>
+
+      <div class="field--full actions">
+        <button type="submit" class="btn btn--primary">Cadastrar funcionário</button>
+        <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ========== JANELA: NOVO EXAME ========== -->
+  <dialog class="dialog" id="dialog-exame" aria-labelledby="dialog-exame-title">
+    <h2 id="dialog-exame-title">Novo exame</h2>
+
+    <form class="form" id="form-exame">
+      <div class="field field--full">
+        <label for="e-nome">Nome do exame</label>
+        <input type="text" id="e-nome" required>
+      </div>
+      <div class="field field--full">
+        <label for="e-categoria">Categoria</label>
+        <input type="text" id="e-categoria" placeholder="Ex.: Laboratorial, Cardiológico" required>
+      </div>
+
+      <div class="field--full actions">
+        <button type="submit" class="btn btn--primary">Cadastrar exame</button>
+        <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ========== JANELA: CONFIRMAR DESATIVAÇÃO ========== -->
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Desativar funcionário</h2>
+    <p id="dialog-confirmar-texto">Tem certeza que deseja desativar este funcionário?</p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-desativacao">Desativar funcionário</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso de sucesso/erro -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Dados de exemplo exclusivos do administrador, separados dos dados do funcionário -->
+  <script src="admin-mock-data.js"></script>
+  <script src="admin-script.js"></script>
+</body>
+</html>

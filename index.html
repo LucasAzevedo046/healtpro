@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz o site se ajustar à largura do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Área do paciente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO (menu de navegação) ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="logo"><img src="assets/images/healtpro2.png" alt="HealtPro"></a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="index.html" class="menu__link menu__link--active">Início</a>
+        <a href="#" class="menu__link">Meus exames</a>
+        <a href="#" class="menu__link">Ajuda</a>
+        <a href="#" class="menu__link">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== BOAS-VINDAS ========== -->
+    <section class="welcome">
+      <p class="welcome__tag">Área do paciente</p>
+      <h1>Olá, Lucas!</h1>
+      <p class="muted">Confira seus agendamentos, exames e dados pessoais.</p>
+    </section>
+
+    <!-- ========== 3 CARDS PRINCIPAIS ========== -->
+    <section class="cards" aria-label="Atalhos">
+
+      <a href="#" class="card card--link">
+        <span class="card__icon" aria-hidden="true">📅</span>
+        <h2>Agendamentos</h2>
+        <p class="muted">Veja seus próximos atendimentos.</p>
+      </a>
+
+      <a href="#" class="card card--link">
+        <span class="card__icon" aria-hidden="true">🧪</span>
+        <h2>Meus exames</h2>
+        <p class="muted">Acesse os resultados dos seus exames.</p>
+      </a>
+
+      <a href="#" class="card card--link">
+        <span class="card__icon" aria-hidden="true">👤</span>
+        <h2>Perfil</h2>
+        <p class="muted">Confira ou modifique seus dados.</p>
+      </a>
+
+    </section>
+
+    <!-- ========== PRÓXIMO ATENDIMENTO ========== -->
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title" class="section-title">Seu próximo agendamento</h2>
+
+      <article class="card appointment">
+        <div class="appointment__head">
+          <h3>Consulta cardiológica</h3>
+          <span class="badge badge--success">Confirmado</span>
+        </div>
+
+        <!-- dl = lista de "termo: descrição" (ideal para pares rótulo/valor) -->
+        <dl class="details">
+          <div>
+            <dt>Profissional</dt>
+            <dd>Dr. Fulano</dd>
+          </div>
+          <div>
+            <dt>Especialidade</dt>
+            <dd>Cardiologista</dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>06/09/2026</dd>
+          </div>
+          <div>
+            <dt>Horário</dt>
+            <dd>09:30</dd>
+          </div>
+          <div>
+            <dt>Local</dt>
+            <dd>Hospital AmCardio</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <button type="button" class="btn btn--primary">Ver detalhes</button>
+          <button type="button" class="btn btn--outline-danger">Cancelar</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Relatório de paciente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="pacientes.html" class="menu__link menu__link--active" aria-current="page">Pacientes</a>
+        <a href="funcionarios.html" class="menu__link">Funcionários</a>
+        <a href="exames.html" class="menu__link">Exames</a>
+        <a href="configuracoes.html" class="menu__link">Configurações</a>
+      </nav>
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="no-print" style="padding-top: 1.5rem;">
+      <a href="pacientes.html" class="back-link">← Voltar para pacientes</a>
+    </section>
+
+    <div class="print-header">
+      <img src="assets/images/healtpro2.png" alt="HealtPro">
+      <span>HealtPro — Relatório do paciente</span>
+    </div>
+
+    <div id="conteudo-relatorio"></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Alterar status</h2>
+    <p id="dialog-confirmar-texto"></p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-status">Confirmar</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin-mock-data.js"></script>
+  <script src="relatorio-paciente-script.js"></script>
+</body>
+</html>

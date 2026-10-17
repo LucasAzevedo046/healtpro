@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Exames</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="pacientes.html" class="menu__link">Pacientes</a>
+        <a href="funcionarios.html" class="menu__link">Funcionários</a>
+        <a href="exames.html" class="menu__link menu__link--active" aria-current="page">Exames</a>
+        <a href="configuracoes.html" class="menu__link">Configurações</a>
+      </nav>
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container" id="pagina-exames">
+
+    <section class="welcome">
+      <p class="welcome__tag">Painel administrativo</p>
+      <h1>Exames</h1>
+      <p class="muted">Consulte, cadastre e gerencie os exames oferecidos pela clínica.</p>
+    </section>
+
+    <section class="section">
+      <div class="list-toolbar">
+        <div class="list-toolbar__busca">
+          <div class="field">
+            <label for="busca-exame">Buscar por nome ou código</label>
+            <input type="text" id="busca-exame" placeholder="Ex.: Hemograma ou EX-001">
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-limpar-filtros">Limpar filtros</button>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-novo-exame">+ Novo exame</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtrar exames por status" id="filtro-exames">
+        <button type="button" class="tab" role="tab" data-filtro="TODOS" aria-pressed="true">Todos</button>
+        <button type="button" class="tab" role="tab" data-filtro="ATIVO" aria-pressed="false">Ativos</button>
+        <button type="button" class="tab" role="tab" data-filtro="INATIVO" aria-pressed="false">Inativos</button>
+      </div>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="exames-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="exames-vazio" hidden>Nenhum exame encontrado para esta busca/filtro.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- Janela: novo exame -->
+  <dialog class="dialog" id="dialog-exame" aria-labelledby="dialog-exame-title">
+    <h2 id="dialog-exame-title">Novo exame</h2>
+    <form class="form" id="form-exame" novalidate>
+      <p class="form-erro" id="erro-exame" role="alert" hidden></p>
+
+      <div class="field">
+        <label for="e-codigo">Código</label>
+        <input type="text" id="e-codigo" placeholder="Ex.: EX-006" required>
+      </div>
+      <div class="field">
+        <label for="e-nome">Nome do exame</label>
+        <input type="text" id="e-nome" required>
+      </div>
+      <div class="field">
+        <label for="e-categoria">Categoria</label>
+        <input type="text" id="e-categoria" placeholder="Ex.: Laboratorial" required>
+      </div>
+      <div class="field">
+        <label for="e-tipo">Tipo de exame</label>
+        <input type="text" id="e-tipo" placeholder="Ex.: Exame de sangue">
+      </div>
+      <div class="field">
+        <label for="e-valor">Valor</label>
+        <input type="text" id="e-valor" placeholder="Ex.: R$ 35,00" required>
+      </div>
+      <div class="field">
+        <label for="e-tempo">Tempo estimado</label>
+        <input type="text" id="e-tempo" placeholder="Ex.: 10 minutos (coleta)" required>
+      </div>
+      <div class="field field--full">
+        <label for="e-preparacao">Preparação necessária</label>
+        <input type="text" id="e-preparacao" placeholder="Ex.: Jejum de 8 horas">
+      </div>
+      <div class="field field--full">
+        <label for="e-descricao">Descrição</label>
+        <textarea id="e-descricao"></textarea>
+      </div>
+
+      <div class="field--full actions">
+        <button type="submit" class="btn btn--primary" id="btn-salvar-exame">Cadastrar exame</button>
+        <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Janela: confirmar ativação/desativação -->
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Alterar status</h2>
+    <p id="dialog-confirmar-texto"></p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-status">Confirmar</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin-mock-data.js"></script>
+  <script src="data-store.js"></script>
+  <script src="exames-script.js"></script>
+</body>
+</html>

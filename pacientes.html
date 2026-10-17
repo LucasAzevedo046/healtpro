@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Pacientes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="pacientes.html" class="menu__link menu__link--active" aria-current="page">Pacientes</a>
+        <a href="funcionarios.html" class="menu__link">Funcionários</a>
+        <a href="exames.html" class="menu__link">Exames</a>
+        <a href="configuracoes.html" class="menu__link">Configurações</a>
+      </nav>
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container" id="pagina-pacientes">
+
+    <section class="welcome">
+      <p class="welcome__tag">Painel administrativo</p>
+      <h1>Pacientes</h1>
+      <p class="muted">Consulte, cadastre e gerencie os pacientes da clínica.</p>
+    </section>
+
+    <section class="section">
+      <div class="list-toolbar">
+        <div class="list-toolbar__busca">
+          <div class="field">
+            <label for="busca-paciente">Buscar por nome ou CPF</label>
+            <input type="text" id="busca-paciente" placeholder="Ex.: João da Silva ou 111.222.333-44">
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-limpar-filtros">Limpar filtros</button>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-novo-paciente">+ Novo paciente</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtrar pacientes por status" id="filtro-pacientes">
+        <button type="button" class="tab" role="tab" data-filtro="TODOS" aria-pressed="true">Todos</button>
+        <button type="button" class="tab" role="tab" data-filtro="ATIVO" aria-pressed="false">Ativos</button>
+        <button type="button" class="tab" role="tab" data-filtro="INATIVO" aria-pressed="false">Inativos</button>
+      </div>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Status</th>
+                <th>Data de cadastro</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="pacientes-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="pacientes-vazio" hidden>Nenhum paciente encontrado para esta busca/filtro.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- Janela: novo paciente -->
+  <dialog class="dialog" id="dialog-paciente" aria-labelledby="dialog-paciente-title">
+    <h2 id="dialog-paciente-title">Novo paciente</h2>
+    <form class="form" id="form-paciente" novalidate>
+      <p class="form-erro" id="erro-paciente" role="alert" hidden></p>
+
+      <div class="field field--full">
+        <label for="p-nome">Nome completo</label>
+        <input type="text" id="p-nome" required>
+      </div>
+      <div class="field">
+        <label for="p-cpf">CPF</label>
+        <input type="text" id="p-cpf" placeholder="000.000.000-00" required>
+      </div>
+      <div class="field">
+        <label for="p-nascimento">Data de nascimento</label>
+        <input type="date" id="p-nascimento" required>
+      </div>
+      <div class="field">
+        <label for="p-sexo">Sexo</label>
+        <select id="p-sexo" required>
+          <option value="" selected disabled>Selecionar</option>
+          <option value="Feminino">Feminino</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="p-telefone">Telefone</label>
+        <input type="tel" id="p-telefone" placeholder="(00) 00000-0000" required>
+      </div>
+      <div class="field field--full">
+        <label for="p-email">E-mail</label>
+        <input type="email" id="p-email" required>
+      </div>
+
+      <p class="fieldset-titulo">Endereço (opcional)</p>
+      <div class="field">
+        <label for="p-logradouro">Logradouro</label>
+        <input type="text" id="p-logradouro">
+      </div>
+      <div class="field">
+        <label for="p-numero">Número</label>
+        <input type="text" id="p-numero">
+      </div>
+      <div class="field">
+        <label for="p-complemento">Complemento</label>
+        <input type="text" id="p-complemento">
+      </div>
+      <div class="field">
+        <label for="p-bairro">Bairro</label>
+        <input type="text" id="p-bairro">
+      </div>
+      <div class="field">
+        <label for="p-cidade">Cidade</label>
+        <input type="text" id="p-cidade">
+      </div>
+      <div class="field">
+        <label for="p-estado">Estado</label>
+        <input type="text" id="p-estado" maxlength="2" placeholder="SP" style="text-transform: uppercase;">
+      </div>
+      <div class="field">
+        <label for="p-cep">CEP</label>
+        <input type="text" id="p-cep" placeholder="00000-000">
+      </div>
+
+      <div class="field--full actions">
+        <button type="submit" class="btn btn--primary" id="btn-salvar-paciente">Cadastrar paciente</button>
+        <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Janela: confirmar ativação/desativação -->
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Alterar status</h2>
+    <p id="dialog-confirmar-texto"></p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-status">Confirmar</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin-mock-data.js"></script>
+  <script src="data-store.js"></script>
+  <script src="pacientes-script.js"></script>
+</body>
+</html>

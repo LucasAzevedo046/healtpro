@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Painel do funcionário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="funcionario.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="funcionario.html" class="menu__link menu__link--active">Início</a>
+        <a href="#" class="menu__link">Agenda</a>
+        <a href="#" class="menu__link">Pacientes</a>
+        <a href="#" class="menu__link">Exames</a>
+        <a href="#resultados" class="menu__link">Resultados</a>
+        <a href="#" class="menu__link">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="painel-funcionario">
+
+    <!-- ========== BOAS-VINDAS ========== -->
+    <section class="welcome">
+      <p class="welcome__tag">Painel do funcionário</p>
+      <h1 id="nome-funcionario">Olá!</h1>
+      <p class="muted">Confira os atendimentos e tarefas da clínica.</p>
+    </section>
+
+    <!-- ========== 3 CARDS DE RESUMO (números preenchidos pelo JavaScript) ========== -->
+    <section class="cards section" aria-label="Resumo">
+      <div class="card">
+        <span class="card__icon" aria-hidden="true">📅</span>
+        <p class="card__value" id="count-agendamentos">–</p>
+        <h2>Agendamentos</h2>
+        <p class="muted">Na sua agenda.</p>
+      </div>
+
+      <div class="card">
+        <span class="card__icon" aria-hidden="true">👥</span>
+        <p class="card__value" id="count-pacientes">–</p>
+        <h2>Pacientes</h2>
+        <p class="muted">Ligados aos seus atendimentos.</p>
+      </div>
+
+      <div class="card">
+        <span class="card__icon" aria-hidden="true">🧪</span>
+        <p class="card__value" id="count-pendentes">–</p>
+        <h2>Resultados pendentes</h2>
+        <p class="muted">Aguardando registro.</p>
+      </div>
+    </section>
+
+    <!-- ========== PRÓXIMO ATENDIMENTO ========== -->
+    <section class="section" aria-labelledby="next-title">
+      <h2 id="next-title" class="section-title">Próximo atendimento</h2>
+
+      <article class="card">
+        <div class="appointment__head">
+          <h3>Hemograma</h3>
+          <span class="badge badge--success">Confirmado</span>
+        </div>
+
+        <dl class="details details--flush">
+          <div><dt>Paciente</dt><dd>João da Silva</dd></div>
+          <div><dt>Exame</dt><dd>Hemograma</dd></div>
+          <div><dt>Data</dt><dd>25/09/2026</dd></div>
+          <div><dt>Horário</dt><dd>14:30</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ========== NOVO AGENDAMENTO ========== -->
+    <section class="section" aria-labelledby="agendar-title">
+      <h2 id="agendar-title" class="section-title">Novo agendamento</h2>
+
+      <form class="card form" id="form-agendamento">
+        <div class="field">
+          <label for="ag-paciente">Paciente</label>
+          <select id="ag-paciente" name="paciente" required>
+            <option value="" selected disabled>Selecionar paciente</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ag-exame">Exame</label>
+          <select id="ag-exame" name="exame" required>
+            <option value="" selected disabled>Selecionar exame</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ag-data">Data</label>
+          <input type="date" id="ag-data" name="data" required>
+        </div>
+
+        <div class="field">
+          <label for="ag-horario">Horário</label>
+          <select id="ag-horario" name="horario" required>
+            <option value="" selected disabled>Selecionar horário</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label for="ag-obs">Observação (opcional)</label>
+          <textarea id="ag-obs" name="observacao"></textarea>
+        </div>
+
+        <div class="field--full actions">
+          <button type="submit" class="btn btn--primary">Confirmar agendamento</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== RESULTADOS PENDENTES ========== -->
+    <section class="section" id="resultados" aria-labelledby="pend-title">
+      <h2 id="pend-title" class="section-title">Resultados pendentes</h2>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Exame</th>
+                <th>Data</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <!-- as linhas são criadas pelo JavaScript -->
+            <tbody id="pendentes-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="pendentes-vazio" hidden>Nenhum resultado pendente.</p>
+      </div>
+    </section>
+
+    <!-- ========== ATIVIDADES RECENTES ========== -->
+    <section class="section" aria-labelledby="ativ-title">
+      <h2 id="ativ-title" class="section-title">Atividades recentes</h2>
+
+      <div class="card">
+        <ul class="activity-list" id="lista-atividades"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- ========== JANELA: INSERIR RESULTADO ========== -->
+  <dialog class="dialog" id="dialog-resultado" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Inserir resultado</h2>
+
+    <form class="form" id="form-resultado">
+      <div class="field">
+        <label for="res-paciente">Paciente</label>
+        <input type="text" id="res-paciente" readonly>
+      </div>
+      <div class="field">
+        <label for="res-exame">Exame</label>
+        <input type="text" id="res-exame" readonly>
+      </div>
+      <div class="field">
+        <label for="res-data">Data</label>
+        <input type="text" id="res-data" readonly>
+      </div>
+      <div class="field">
+        <label for="res-texto">Resultado</label>
+        <textarea id="res-texto" required placeholder="Ex.: Hemoglobina: 14,5 g/dL"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn--primary">Publicar resultado</button>
+        <button type="button" class="btn btn--outline" id="btn-fechar-resultado">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Aviso de sucesso/erro (aparece por poucos segundos) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Ordem importa: primeiro os dados de exemplo, depois o comportamento -->
+  <script src="mock-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

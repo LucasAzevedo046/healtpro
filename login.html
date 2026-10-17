@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="auth">
+    <div class="card auth__card">
+
+      <img src="assets/images/healtpro2.png" alt="HealtPro" class="auth__logo">
+
+      <h1>Bem-vindo ao HealtPro</h1>
+      <p class="muted">Acesse sua conta para continuar</p>
+
+      <!-- Mensagem de erro, escondida até o JavaScript mostrar -->
+      <p class="auth__erro" id="erro-login" role="alert" hidden></p>
+
+      <form class="auth__form" id="form-login" novalidate>
+        <div class="field">
+          <label for="login-usuario">E-mail ou CPF</label>
+          <input type="text" id="login-usuario" name="usuario" autocomplete="username" required>
+        </div>
+
+        <div class="field field--senha">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" name="senha" autocomplete="current-password" required>
+          <button type="button" class="btn--olho" id="btn-mostrar-senha" aria-label="Mostrar senha" aria-pressed="false">👁</button>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Entrar</button>
+      </form>
+
+      <a href="#" class="auth__esqueci" id="link-esqueci">Esqueci minha senha</a>
+
+      <!-- Lembrete só para esta fase de protótipo -->
+      <p class="auth__ajuda">
+        Fase de testes — use <code>paciente@healtpro.com</code>,
+        <code>funcionario@healtpro.com</code> ou <code>admin@healtpro.com</code>,
+        senha <code>123456</code>.
+      </p>
+    </div>
+  </main>
+
+  <!-- Janela: esqueci minha senha (provisória) -->
+  <dialog class="dialog" id="dialog-esqueci" aria-labelledby="dialog-esqueci-title">
+    <h2 id="dialog-esqueci-title">Recuperar senha</h2>
+    <p>A recuperação de senha ainda não está disponível. Essa funcionalidade será implementada em uma etapa futura.</p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--primary" data-fechar-dialog>Entendi</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="login-script.js"></script>
+</body>
+</html>

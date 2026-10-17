@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Relatório de exame</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO (escondido na impressão) ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="#" class="menu__link">Pacientes</a>
+        <a href="#" class="menu__link">Funcionários</a>
+        <a href="administrador.html" class="menu__link menu__link--active">Exames</a>
+        <a href="#" class="menu__link">Configurações</a>
+      </nav>
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="no-print" style="padding-top: 1.5rem;">
+      <a href="administrador.html" class="back-link">← Voltar para exames</a>
+    </section>
+
+    <!-- Cabeçalho visível só quando a página é impressa -->
+    <div class="print-header">
+      <img src="assets/images/healtpro2.png" alt="HealtPro">
+      <span>HealtPro — Relatório de exame</span>
+    </div>
+
+    <!-- Preenchido pelo JavaScript: relatório completo ou "exame não encontrado" -->
+    <div id="conteudo-relatorio"></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- Janela: confirmar ativação/desativação do exame -->
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Alterar status</h2>
+    <p id="dialog-confirmar-texto"></p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-status">Confirmar</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Reaproveita os mesmos dados do painel administrativo -->
+  <script src="admin-mock-data.js"></script>
+  <script src="relatorio-exame-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Funcionários</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="pacientes.html" class="menu__link">Pacientes</a>
+        <a href="funcionarios.html" class="menu__link menu__link--active" aria-current="page">Funcionários</a>
+        <a href="exames.html" class="menu__link">Exames</a>
+        <a href="configuracoes.html" class="menu__link">Configurações</a>
+      </nav>
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container" id="pagina-funcionarios">
+
+    <section class="welcome">
+      <p class="welcome__tag">Painel administrativo</p>
+      <h1>Funcionários</h1>
+      <p class="muted">Consulte, cadastre e gerencie a equipe da clínica.</p>
+    </section>
+
+    <section class="section">
+      <div class="list-toolbar">
+        <div class="list-toolbar__busca">
+          <div class="field">
+            <label for="busca-funcionario">Buscar por nome ou cargo</label>
+            <input type="text" id="busca-funcionario" placeholder="Ex.: Maria Souza ou Recepcionista">
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-limpar-filtros">Limpar filtros</button>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-novo-funcionario">+ Novo funcionário</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtrar funcionários por status" id="filtro-funcionarios">
+        <button type="button" class="tab" role="tab" data-filtro="TODOS" aria-pressed="true">Todos</button>
+        <button type="button" class="tab" role="tab" data-filtro="ATIVO" aria-pressed="false">Ativos</button>
+        <button type="button" class="tab" role="tab" data-filtro="INATIVO" aria-pressed="false">Inativos</button>
+      </div>
+
+      <div class="card card--flush">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Cargo</th>
+                <th>Setor</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="funcionarios-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="funcionarios-vazio" hidden>Nenhum funcionário encontrado para esta busca/filtro.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <!-- Janela: novo funcionário -->
+  <dialog class="dialog" id="dialog-funcionario" aria-labelledby="dialog-func-title">
+    <h2 id="dialog-func-title">Novo funcionário</h2>
+    <form class="form" id="form-funcionario" novalidate>
+      <p class="form-erro" id="erro-funcionario" role="alert" hidden></p>
+
+      <div class="field field--full">
+        <label for="f-nome">Nome completo</label>
+        <input type="text" id="f-nome" required>
+      </div>
+      <div class="field">
+        <label for="f-cpf">CPF</label>
+        <input type="text" id="f-cpf" placeholder="000.000.000-00" required>
+      </div>
+      <div class="field">
+        <label for="f-email">E-mail</label>
+        <input type="email" id="f-email" required>
+      </div>
+      <div class="field">
+        <label for="f-telefone">Telefone</label>
+        <input type="tel" id="f-telefone" placeholder="(00) 00000-0000" required>
+      </div>
+      <div class="field">
+        <label for="f-cargo">Cargo</label>
+        <input type="text" id="f-cargo" required>
+      </div>
+      <div class="field field--full">
+        <label for="f-setor">Setor</label>
+        <input type="text" id="f-setor" placeholder="Ex.: Recepção, Laboratório, Clínica">
+      </div>
+      <div class="field field--full">
+        <label for="f-admissao">Data de admissão</label>
+        <input type="date" id="f-admissao" required>
+      </div>
+
+      <div class="field--full actions">
+        <button type="submit" class="btn btn--primary" id="btn-salvar-funcionario">Cadastrar funcionário</button>
+        <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Janela: confirmar ativação/desativação -->
+  <dialog class="dialog" id="dialog-confirmar" aria-labelledby="dialog-confirmar-title">
+    <h2 id="dialog-confirmar-title">Alterar status</h2>
+    <p id="dialog-confirmar-texto"></p>
+    <div class="actions" style="margin-top: 1.25rem;">
+      <button type="button" class="btn btn--outline-danger" id="btn-confirmar-status">Confirmar</button>
+      <button type="button" class="btn btn--outline" data-fechar-dialog>Cancelar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin-mock-data.js"></script>
+  <script src="data-store.js"></script>
+  <script src="funcionarios-script.js"></script>
+</body>
+</html>

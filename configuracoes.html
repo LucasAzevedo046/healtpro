@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealtPro - Configurações</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="administrador.html" class="logo">
+        <img src="assets/images/healtpro2.png" alt="HealtPro">
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a href="administrador.html" class="menu__link">Dashboard</a>
+        <a href="pacientes.html" class="menu__link">Pacientes</a>
+        <a href="funcionarios.html" class="menu__link">Funcionários</a>
+        <a href="exames.html" class="menu__link">Exames</a>
+        <a href="configuracoes.html" class="menu__link menu__link--active" aria-current="page">Configurações</a>
+      </nav>
+
+      <a href="#" class="menu__link" style="font-weight: 700;">Administrador</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <p class="welcome__tag">Painel administrativo</p>
+      <h1>Configurações</h1>
+      <p class="muted">Ajustes gerais do HealtPro. Nesta fase, os valores são apenas de demonstração.</p>
+    </section>
+
+    <form id="form-configuracoes">
+
+      <section class="section">
+        <h2 class="section-title">Perfil da clínica</h2>
+        <div class="card settings-form">
+          <div class="field">
+            <label for="c-nome-clinica">Nome da clínica</label>
+            <input type="text" id="c-nome-clinica">
+          </div>
+          <div class="field">
+            <label for="c-cnpj">CNPJ</label>
+            <input type="text" id="c-cnpj" placeholder="00.000.000/0000-00">
+          </div>
+          <div class="field">
+            <label for="c-email-clinica">E-mail</label>
+            <input type="email" id="c-email-clinica">
+          </div>
+          <div class="field">
+            <label for="c-telefone-clinica">Telefone</label>
+            <input type="tel" id="c-telefone-clinica">
+          </div>
+          <div class="field field--full">
+            <label for="c-endereco-clinica">Endereço</label>
+            <input type="text" id="c-endereco-clinica">
+          </div>
+          <div class="field">
+            <label for="c-cidade-clinica">Cidade</label>
+            <input type="text" id="c-cidade-clinica">
+          </div>
+          <div class="field">
+            <label for="c-estado-clinica">Estado</label>
+            <input type="text" id="c-estado-clinica" maxlength="2" style="text-transform: uppercase;">
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Configurações do sistema</h2>
+        <div class="card settings-form">
+          <div class="field">
+            <label for="c-nome-sistema">Nome do sistema</label>
+            <input type="text" id="c-nome-sistema">
+          </div>
+          <div class="field">
+            <label for="c-fuso">Fuso horário</label>
+            <select id="c-fuso">
+              <option value="America/Sao_Paulo">América/São Paulo (UTC-3)</option>
+              <option value="America/Manaus">América/Manaus (UTC-4)</option>
+              <option value="America/Noronha">América/Noronha (UTC-2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-formato-data">Formato de data</label>
+            <select id="c-formato-data">
+              <option value="dd/mm/aaaa">dd/mm/aaaa</option>
+              <option value="mm/dd/aaaa">mm/dd/aaaa</option>
+              <option value="aaaa-mm-dd">aaaa-mm-dd</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-idioma">Idioma</label>
+            <select id="c-idioma">
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en-US">English (US)</option>
+              <option value="es-ES">Español</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Notificações</h2>
+        <div class="card">
+          <div class="checkbox-field">
+            <input type="checkbox" id="c-notif-email">
+            <label for="c-notif-email">Notificações por e-mail</label>
+          </div>
+          <div class="checkbox-field">
+            <input type="checkbox" id="c-notif-resultados">
+            <label for="c-notif-resultados">Avisos de novos resultados</label>
+          </div>
+          <div class="checkbox-field">
+            <input type="checkbox" id="c-notif-agendamentos">
+            <label for="c-notif-agendamentos">Avisos de novos agendamentos</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Segurança</h2>
+        <div class="card settings-form">
+          <div class="field">
+            <label for="c-sessao">Tempo de sessão (minutos)</label>
+            <select id="c-sessao">
+              <option value="15">15 minutos</option>
+              <option value="30">30 minutos</option>
+              <option value="60">60 minutos</option>
+              <option value="120">120 minutos</option>
+            </select>
+          </div>
+          <div>
+            <div class="checkbox-field">
+              <input type="checkbox" id="c-confirmar-acoes">
+              <label for="c-confirmar-acoes">Exigir confirmação em ações administrativas</label>
+            </div>
+            <div class="checkbox-field">
+              <input type="checkbox" id="c-registro-atividades">
+              <label for="c-registro-atividades">Registro de atividades (auditoria)</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section no-print">
+        <div class="card actions" style="justify-content: space-between;">
+          <p class="settings-preview" id="preview-config" style="margin: 0;">As configurações ainda não foram alteradas nesta sessão.</p>
+        </div>
+        <div class="actions" style="margin-top: 1rem;">
+          <button type="submit" class="btn btn--primary">Salvar configurações</button>
+        </div>
+      </section>
+
+    </form>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 HealtPro. Seus dados são confidenciais.</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="configuracoes-script.js"></script>
+</body>
+</html>
